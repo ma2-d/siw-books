@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+	<link rel="stylesheet" th:href="@{/css/authorForm.css}" />
+    <title>Create/Edit Author</title>
+</head>
+<body>
+	<div class="fixed-home-link">
+	    <a th:href="@{/users/adminHome}">Admin Home</a>
+	</div>
+
+
+	<form th:action="@{/adminHome/authors/save}" th:object="${author}" method="post" enctype="multipart/form-data">
+	    <input type="text" th:field="*{firstName}" placeholder="First Name" required />
+	    <input type="text" th:field="*{lastName}" placeholder="Last Name" required />
+	    <input type="text" th:field="*{birthDate}" placeholder="Birth Date" required />
+	    <input type="text" th:field="*{deathDate}" placeholder="Death Date" required />
+	    <input type="text" th:field="*{nationality}" placeholder="Nationality" required />
+	    <input type="file" name="imageFile" required />
+	    <button type="submit">Save</button>
+	</form>
+
+
+</body>
+</html> 

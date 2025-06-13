@@ -1,0 +1,32 @@
+<!-- src/main/resources/templates/login.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/login.css}" />
+
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles5.css}" />
+</head>
+<body>
+    <h2>Login</h2>
+
+    <!-- نمایش پیام خطا در صورت اشتباه بودن اطلاعات ورود -->
+    <div th:if="${loginError}" th:text="${loginError}" style="color:red;"></div>
+
+    <!-- فرم ورود -->
+    <form th:action="@{/users/login}" method="post">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required />
+
+        <input type="submit" value="Login" />
+    </form>
+
+    <!-- لینک ثبت‌نام -->
+    <p>New user? <a th:href="@{/users/signup}">Sign up here</a></p>
+
+</body>
+</html>

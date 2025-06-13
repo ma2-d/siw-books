@@ -1,0 +1,68 @@
+body {
+    background-color: #000000; /* پس‌زمینه کل صفحه مشکی */
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+form {
+    max-width: 500px;
+    margin: 30px auto;
+    background-color: #1E1E1E;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #0FAE88;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #0FAE88;
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 5px;
+    border: none;
+    background-color: #333;
+    color: white;
+    font-size: 1em;
+    box-sizing: border-box;
+    resize: vertical;
+    transition: background-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    background-color: #444;
+    outline: none;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px 0;
+    background-color: #1AF6A5;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: black;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+    background-color: black;
+    color: #1AF6A5;
+}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/userHome.css}" />
+    <title>User Home</title>
+</head>
+<body>
+    <h1>
+        Welcome <span th:text="${session.user.username}" class="username"></span>
+    </h1>
+    <a href="/user/reviews">View All My Reviews</a>
+    <a th:href="@{/authors}">View Authors List</a>
+    <a href="/">Home</a>
+</body>
+</html>

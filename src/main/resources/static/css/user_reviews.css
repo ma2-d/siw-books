@@ -1,0 +1,96 @@
+body {
+    background-color: #000000;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 30px 40px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+    background-color: #1e1e1e;
+    color: white;
+}
+
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #444;
+    text-align: left;
+}
+
+th {
+    background-color: #1AF6A5;
+    color: black;
+}
+
+tr:nth-child(even) {
+    background-color: #2a2a2a;
+}
+
+button {
+    background-color: #4D4AEC;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #3a3fc9;
+}
+
+a {
+    display: inline-block;
+    background-color: #1AF6A5;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+a:hover {
+    background-color: #14c693;
+}
+
+.fixed-home-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+    /* Remove background and padding from the container */
+    background-color: transparent; /* Make the container transparent */
+    padding: 0; /* Remove padding from the container */
+    border-radius: 0; /* Remove border-radius from the container */
+    box-shadow: none; /* Remove box-shadow from the container */
+}
+
+.fixed-home-link a {
+    display: block;
+    /* Style the link to look like it's contained, but without extra boxes */
+    color: white !important;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 16px;
+    text-align: center;
+    background-color: rgb(128, 64, 0); /* Green background for the link */
+    padding: 10px 16px; /* Padding for the link */
+    border-radius: 8px; /* Rounded corners for the link */
+}
+
+.fixed-home-link a:hover {
+    text-decoration: none;
+    background-color: rgb(96, 48, 0); /* Darker green on hover */
+}

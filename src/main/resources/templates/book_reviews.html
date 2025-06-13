@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/book_review.css}" />
+    <meta charset="UTF-8" />
+    <title>Reviews for Book</title>
+</head>
+<body>
+    <h2>Reviews for <span th:text="${book.title}">Book Title</span></h2>
+	<ul>
+	    <li th:each="review : ${reviews}">
+	        <p><strong>User:</strong> <span th:text="${review.user.username}">Username</span></p>
+	        <p><strong>Title:</strong> <span th:text="${review.title}">Review Title</span></p>
+	        <p><strong>Rating:</strong> <span th:text="${review.rating}">Review Rating</span></p>
+	        <p><strong>Review:</strong> <span th:text="${review.text}">Review text</span></p>
+	        <p><strong>Date:</strong> <span th:text="${#temporals.format(review.createdAt, 'dd-MM-yyyy HH:mm')}">Date</span></p>
+	        <hr/>
+	    </li>
+	</ul>
+
+
+    <a th:href="@{'/books/' + ${book.id}}">Back to Book Details</a>
+</body>
+</html>

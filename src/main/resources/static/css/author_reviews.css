@@ -1,0 +1,77 @@
+/* author_reviews.css */
+
+body {
+    background-color: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+	padding-top: 60px;
+}
+
+h2 {
+    color: #1AF6A5;
+    margin-bottom: 30px;
+    font-size: 2em;
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: #1E1E1E;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #0FAE88;
+}
+
+p {
+    margin: 8px 0;
+    font-size: 1.1em;
+}
+
+strong {
+    color: #0FAE88;
+}
+
+form {
+    display: inline;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #1AF6A5;
+    color: black;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #17c18e;
+}
+
+a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 24px;
+    background-color: #1AF6A5;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    background-color: #17c18e;
+}

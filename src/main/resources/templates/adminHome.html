@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Panel</title>
+    <link rel="stylesheet" th:href="@{/css/adminHome.css}" />
+</head>
+<body>
+
+<h1>Welcome, <span th:text="${user.username}">admin</span>!</h1>
+
+<a class="button" th:href="@{/adminHome/authors/new}">Create New Author</a>
+<a class="button" th:href="@{/adminHome/authors/list}">List Of Authors</a>
+<a class="button" th:href="@{/admin/reviews}">View All Reviews</a>
+<a class="button" th:href="@{/}">Home</a>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Books by Author</title>
+    <link rel="stylesheet" th:href="@{/css/authorBooks.css}" />
+	<style>
+
+		        .fixed-user-home a {
+		            color: white;
+		            font-weight: 700;
+		            text-decoration: none;
+		            font-size: 16px; 
+		        }
+
+		        .fixed-user-home a:hover {
+		            text-decoration: underline;
+		        }
+
+		        body {
+		            background-color: #000;
+		            color: white;
+		            font-family: Arial, sans-serif;
+		            padding: 30px 40px;
+		            max-width: 800px;
+		            margin: auto;
+		        }
+
+		        h2 {
+		            color: #1AF6A5;
+		            margin-bottom: 40px;
+		            text-align: center;
+		            font-size: 32px;
+		        }
+
+		        ul {
+		            list-style-type: none;
+		            padding: 0;
+		        }
+
+		        li {
+		            background-color: #111;
+		            padding: 20px;
+		            margin-bottom: 30px;
+		            border-radius: 12px;
+		            box-shadow: 0 0 10px #1AF6A5;
+		            text-align: center;
+		        }
+
+		        .book-images {
+		            margin-bottom: 15px;
+		        }
+
+		        .book-images img {
+		            max-height: 100px;
+		            margin: 0 10px;
+		            border-radius: 5px;
+		        }
+
+		        .book-title {
+		            font-size: 24px;
+		            font-weight: bold;
+		            margin-bottom: 6px;
+		        }
+
+		        .co-authors {
+		            font-size: 14px;
+		            color: #ccc;
+		            margin-bottom: 15px;
+		        }
+
+		        .book-actions a {
+		            display: inline-block;
+		            background-color: #1AF6A5;
+		            color: black;
+		            padding: 8px 14px;
+		            border-radius: 8px;
+		            font-weight: bold;
+		            text-decoration: none;
+		            margin: 0 8px;
+		            transition: background-color 0.3s;
+		        }
+
+		        .book-actions a:hover {
+		            background-color: #14c693;
+		        }
+		    </style>
+		</head>
+		<body>
+
+		    <div class="fixed-user-home">
+		        <a th:href="@{/users/userHome}">User Home</a>
+		    </div>
+
+		    <h2 th:text="${author.firstName + ' ' + author.lastName + ' Books'}"></h2>
+
+		    <ul>
+		        <li th:each="book : ${books}">
+
+		            <div class="book-images">
+		                <img th:each="imgPath : ${book.imagePaths}"
+		                     th:src="@{/images/{file}(file=${imgPath})}"
+		                     alt="Book Image" />
+		            </div>
+
+		            <div class="book-title" th:text="${book.title + ' - ' + book.publicationYear}"></div>
+
+		            <div class="co-authors"
+		                 th:if="${coAuthorsMap[book.id] != null and coAuthorsMap[book.id].size() > 0}"
+		                 th:text="'(' + ${#strings.arrayJoin(coAuthorsMap[book.id], ', ')} + ')'">
+		            </div>
+
+		            <div class="book-actions">
+		                <a th:href="@{/authors/{authorId}/books/{bookId}/reviews/new(authorId=${author.id}, bookId=${book.id})}">Write Review</a>
+		                <a th:href="@{/books/{bookId}/reviews(bookId=${book.id})}">View Reviews</a>
+		            </div>
+
+		        </li>
+		    </ul>
+
+		</body>
+		</html>

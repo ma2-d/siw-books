@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add New Book</title>
+    <link rel="stylesheet" th:href="@{/css/bookForm.css}" />
+</head>
+<body>
+<h1>Add Book for Author</h1>
+
+<form th:action="@{/adminHome/authors/{authorId}/books/saveNew(authorId=${authorId})}" 
+      th:object="${book}" method="post" enctype="multipart/form-data">
+
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" required />
+    <br/>
+
+    <label>Published Year (Only Numbers):</label>
+    <input type="text" th:field="*{publicationYear}" />
+    <br/>
+    <div th:if="${publicationYearError}" th:text="${publicationYearError}" style="color:red;"></div>
+
+    <label>Upload Images:</label>
+    <input type="file" name="images" multiple accept="image/*" />
+    <br/>
+
+    <button type="submit">Save Book</button>
+</form>
+
+</body>
+</html>

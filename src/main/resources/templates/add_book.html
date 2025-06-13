@@ -1,0 +1,25 @@
+<!-- add_book.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+</head>
+<body>
+<div class="form-container">
+    <h2>Add Book for Author</h2>
+
+    <form th:action="@{/admin/authors/{authorId}/books/saveExisting(authorId=${author.id})}" th:object="${book}" method="post">
+        <input type="hidden" name="authorId" th:value="${author.id}" />
+
+        <label for="title">Title:</label>
+        <input type="text" th:field="*{title}" id="title"/><br/>
+
+        <label for="publicationYear">Publication Year:</label>
+        <input type="text" th:field="*{publicationYear}" id="publicationYear"/><br/>
+
+        <button type="submit">Add Book</button>
+    </form>
+</div>
+</body>
+</html>

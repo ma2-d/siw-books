@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/authorDetails.css}" />
+    <meta charset="UTF-8" />
+    <title>Author Details</title>
+</head>
+<body>
+	<h2 th:text="${author.firstName + ' ' + author.lastName}">Author Full Name</h2>
+    <p><strong>Birth Date:</strong> <span th:text="${author.birthDate}">Birth Date</span></p>
+    <p><strong>Death Date:</strong> <span th:text="${author.deathDate}">Death Date</span></p>
+    <p><strong>Nationality:</strong> <span th:text="${author.nationality}">Nationality</span></p>
+	<img th:src="@{${author.imageUrl}}" alt="Author Image" width="100" />
+
+    <p>
+        <a th:href="@{'/authors/' + ${author.id} + '/books'}">View Books by this Author</a>
+		<a th:href="@{/authors}">Back to Authors List</a>
+
+		</p>
+</body>
+</html> 

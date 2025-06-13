@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/edit_form.css}" />
+    <meta charset="UTF-8">
+    <title>Edit Author</title>
+</head>
+<body>
+<h2>Edit Author</h2>
+<div class="form-container">
+<form th:action="@{/adminHome/authors/update}" th:object="${author}" method="post" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label for="firstName">First Name:</label>
+    <input type="text" th:field="*{firstName}" id="firstName"/><br/>
+
+    <label for="lastName">Last Name:</label>
+    <input type="text" th:field="*{lastName}" id="lastName"/><br/>
+
+    <label for="birthDate">Birth Date:</label>
+    <input type="text" th:field="*{birthDate}" id="birthDate"/><br/>
+
+    <label for="deathDate">Death Date:</label>
+    <input type="text" th:field="*{deathDate}" id="deathDate"/><br/>
+
+    <label for="nationality">Nationality:</label>
+    <input type="text" th:field="*{nationality}" id="nationality"/><br/>
+
+    Current Image: <img th:src="${author.imageUrl}" alt="Author Image" width="150"/><br/>
+     
+    Upload New Image: <input type="file" name="imageFile" /><br/>
+    <button type="submit">Update</button>
+</form>
+</div>
+</body>
+</html>

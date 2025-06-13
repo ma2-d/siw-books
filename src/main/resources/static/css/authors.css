@@ -1,0 +1,95 @@
+body {
+    background-color: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.fixed-home-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #8B4513;
+    padding: 12px 18px;
+    border-radius: 8px;
+    z-index: 10000; /* خیلی بزرگ‌تر برای اطمینان */
+    box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    text-align: center;
+    user-select: none; /* انتخاب نشدن متن هنگام کلیک */
+    cursor: pointer;
+}
+
+/* اصلاح استایل لینک User Home با !important برای جلوگیری از Override توسط استایل‌های دیگر */
+.fixed-home-link a {
+    color: white !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    font-size: 16px !important;
+    display: block !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.fixed-home-link a:hover {
+    text-decoration: underline !important;
+}
+
+/* محتوای اصلی */
+.content-wrapper {
+    max-width: 700px;
+    margin: 80px auto 40px; /* margin top بیشتر به خاطر لینک ثابت */
+    padding: 0 40px 30px;
+}
+
+h2 {
+    color: #1AF6A5;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 32px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin: 25px 0;
+    font-size: 18px;
+}
+
+/* استایل لینک‌های داخل لیست نویسندگان */
+/* لینک اول هر آیتم */
+li a:first-child {
+    color: #1AF6A5;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+li a:first-child:hover {
+    text-decoration: underline;
+}
+
+/* لینک‌های بعدی (با پس‌زمینه رنگی) */
+li a:not(:first-child) {
+    background-color: #1AF6A5;
+    color: black;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 10px;
+    transition: background-color 0.3s, transform 0.3s; /* Added transition */
+}
+
+li a:not(:first-child):hover {
+    background-color: #14c693;
+    color: black;
+    text-decoration: none;
+    transform: scale(1.05); /* Added scale transform */
+}

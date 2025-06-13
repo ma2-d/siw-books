@@ -1,0 +1,47 @@
+/* review_success.css */
+
+body {
+    background-color: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #1AF6A5;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+p {
+    font-size: 1.2em;
+    margin: 12px 0;
+}
+
+strong {
+    color: #0FAE88;
+}
+
+.review-text {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 1.2em;
+    margin: 12px 0;
+}
+
+a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 24px;
+    background-color: #1AF6A5;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    background-color: #17c18e;
+}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/review_author_success.css}" />
+    <meta charset="UTF-8" />
+    <title>Review Submitted</title>
+</head>
+<body>
+    <h2>Review Submitted Successfully</h2>
+    <p>Thank you for your review on author 	<span th:text="${author.firstName + ' ' + author.lastName}">Author Name</span>
+.</p>
+    <a th:href="@{/authors}">Back to Author list</a>
+</body>
+</html>

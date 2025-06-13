@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Error</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+        }
+        .error-container {
+            border: 1px solid #f5c6cb;
+            background-color: #f8d7da;
+            padding: 15px;
+            border-radius: 5px;
+            max-width: 500px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        a {
+            color: #721c24;
+            text-decoration: underline;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <h1>Error</h1>
+        <p th:text="${errorMessage}">An error occurred.</p>
+        <a th:href="@{'/adminHome/authors/' + ${authorId} + '/books/new'}">Back to Add Book</a>	
+        <a th:href="@{/users/adminHome}">Go to Admin Home</a> <!-- لینک اضافه شده -->
+    </div>
+</body>
+</html>

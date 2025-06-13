@@ -1,0 +1,53 @@
+body {
+    background-color: #000000;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 30px;
+}
+
+a {
+    display: inline-block;
+    background-color: #1AF6A5;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    margin: 10px 10px 10px 0;
+    transition: 0.3s;
+}
+
+a:hover {
+    background-color: rgb(20, 198, 147);
+    transform: scale(1.05);
+}
+
+/* Style for the username with pop-up animation */
+.username {
+    display: inline-block;
+    color: rgb(255, 255, 255); /* Green color */
+    font-size: 1.2em; /* Adjust the size as needed */
+    position: relative;
+    animation: popup 1s ease-in-out forwards;
+}
+
+@keyframes popup {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    80% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

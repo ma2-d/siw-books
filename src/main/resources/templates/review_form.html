@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/review_form.css}" />
+    <meta charset="UTF-8" />
+    <title>Submit Review</title>
+</head>
+<body>
+<form th:action="@{/authors/{authorId}/books/{bookId}/reviews(authorId=${authorId}, bookId=${bookId})}" method="post" th:object="${review}">
+    <label for="title">Title:</label>
+    <input type="text" id="title" th:field="*{title}" placeholder="Enter review title" required />
+
+    <label for="rating">Rating (1-5):</label>
+    <select id="rating" th:field="*{rating}" required>
+        <option th:value="__${null}__" disabled th:selected="*{rating} == null">Select rating</option>
+        <option th:value="1">1 - Very Bad</option>
+        <option th:value="2">2 - Bad</option>
+        <option th:value="3">3 - Average</option>
+        <option th:value="4">4 - Good</option>
+        <option th:value="5">5 - Excellent</option>
+    </select>
+
+    <label for="text">Review Text:</label>
+    <textarea id="text" th:field="*{text}" placeholder="Write your review here" required></textarea>
+
+    <button type="submit">Submit Review</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/authorsList.css}" />
+    <title>Authors List</title>
+</head>
+<body>
+	<div class="fixed-home-link">
+	    <a th:href="@{/users/adminHome}">Admin Home</a>
+	</div>
+
+    <h2 class="title-center">Authors List</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th class="center-text">Author Name</th>
+                <th>Books (Title - Year)</th>
+                <th class="center-text">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="author : ${authors}" th:with="fullName=${author.firstName} + ' ' + ${author.lastName}">
+                <td class="center-text" th:text="${fullName}"></td>
+                <td>
+                    <span th:each="book, iterStat : ${author.books}">
+                        <span th:text="${book.title + ' - ' + book.publicationYear}"></span>
+                        <form th:action="@{'/adminHome/authors/' + ${author.id} + '/books/delete/' + ${book.id}}" method="post" style="display:inline">
+                            <button type="submit" onclick="return confirm('Are you sure you want to delete this book?');" class="delete-button">Delete</button>
+                        </form>
+                        <span th:if="${!iterStat.last}">, </span>
+                    </span>
+                </td>
+                <td class="center-text actions-cell">
+                    <a th:href="@{'/adminHome/authors/edit/' + ${author.id}}" class="edit-button">Edit</a>
+                    <a th:href="@{/adminHome/authors/{id}/books/new(id=${author.id})}" class="button">Add Book</a>
+                    <form th:action="@{'/adminHome/authors/delete/' + ${author.id}}" method="post" style="display:inline">
+                        <button type="submit" onclick="return confirm('Are you sure you want to delete this author?');" class="delete-button">Delete Author</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

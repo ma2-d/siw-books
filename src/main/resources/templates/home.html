@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" th:href="@{/css/hom.css}">
+
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome to the Author Management System</h1>
+    <ul>
+        <li><a th:href="@{/users/login}">Login</a></li>
+        <li><a th:href="@{/users/signup}">Sign Up</a></li>
+        <li><a th:href="@{/authors}">View Authors</a></li>
+    </ul>
+</body>
+</html>

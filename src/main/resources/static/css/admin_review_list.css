@@ -1,0 +1,86 @@
+body {
+    font-family: Tahoma, sans-serif;
+    padding: 20px;
+    direction: ltr;
+    background-color: black;
+    color: white;
+}
+
+h1, h2 {
+    color: gold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 40px;
+    background-color: #333; /* پس‌زمینه تیره برای جدول */
+    color: gold;
+    border: 1px solid gold;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gold;
+    text-align: left;
+    color: gold;
+}
+
+th {
+    background-color: #444;
+}
+
+.button-delete {
+    background-color: transparent; /* حذف رنگ پس‌زمینه */
+    border: none;
+    color: red; /* رنگ متن قرمز */
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px 6px;
+    text-decoration: underline; /* خط زیر متن */
+    border-radius: 0;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.button-delete:hover {
+    color: darkred;
+}
+
+a.button-back {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background-color: gold;
+    color: black;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+a.button-back:hover {
+    text-decoration: underline;
+    color: black;
+}
+.fixed-home-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #8B4513; /* قهوه‌ای */
+    padding: 10px 16px;
+    border-radius: 8px;
+    z-index: 999;
+}
+
+.fixed-home-link a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.fixed-home-link a:hover {
+    text-decoration: underline;
+}
+
