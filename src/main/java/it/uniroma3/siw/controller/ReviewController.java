@@ -22,6 +22,7 @@ import it.uniroma3.siw.repository.ReviewRepository;
 import it.uniroma3.siw.service.AuthorService;
 import it.uniroma3.siw.service.BookService;
 import it.uniroma3.siw.service.ReviewService;
+import it.uniroma3.siw.service.UserService;
 import jakarta.servlet.http.HttpSession;
 @Controller
 
@@ -29,7 +30,8 @@ public class ReviewController {
 
     @Autowired
     private ReviewService reviewService;
-    
+    @Autowired
+    private UserService userService;
     @Autowired
     private AuthorService authorService;
     @Autowired
@@ -40,44 +42,56 @@ public class ReviewController {
 
 	
 
-    // GET فرم ثبت Review برای Author
-    @GetMapping("/authors/{authorId}/reviews/new")
-    public String showAuthorReviewForm(@PathVariable Long authorId,
+ // GET فرم ثبت Review برای Author با userId در URL
+    @GetMapping("/users/{userId}/authors/{authorId}/reviews/new")
+    public String showAuthorReviewForm(@PathVariable Long userId,
+                                       @PathVariable Long authorId,
                                        Model model,
                                        HttpSession session) {
-        User user = (User) session.getAttribute("user");
+        Long sessionUserId = (Long) session.getAttribute("userId");
+        if (sessionUserId == null || !sessionUserId.equals(userId)) {
+            return "redirect:/users/login";
+        }
+
+        User user = userService.findById(userId);
         if (user == null || user.getRole() != Role.REGISTERED) {
-            return "redirect:/login";
+            return "redirect:/users/login";
         }
 
         Author author = authorService.findById(authorId);
         model.addAttribute("author", author);
         model.addAttribute("review", new Review());
         model.addAttribute("authorId", authorId);
+        model.addAttribute("userId", userId);
 
         return "review_form_author";
     }
 
-    @PostMapping("/authors/{authorId}/reviews")
-    public String addAuthorReview(@PathVariable Long authorId,
+    // POST ثبت Review برای Author با userId در URL
+    @PostMapping("/users/{userId}/authors/{authorId}/reviews/new")
+    public String addAuthorReview(@PathVariable Long userId,
+                                  @PathVariable Long authorId,
                                   @ModelAttribute Review review,
                                   HttpSession session,
                                   RedirectAttributes redirectAttributes) {
 
-        User user = (User) session.getAttribute("user");
-        if (user == null || user.getRole() != Role.REGISTERED) {
-            return "redirect:/login";
+        Long sessionUserId = (Long) session.getAttribute("userId");
+        if (sessionUserId == null || !sessionUserId.equals(userId)) {
+            return "redirect:/users/login";
         }
 
-        // Use a unique key for each author
-        String reviewSubmittedAtKey = "reviewSubmittedAt_Author_" + authorId;
+        User user = userService.findById(userId);
+        if (user == null || user.getRole() != Role.REGISTERED) {
+            return "redirect:/users/login";
+        }
 
-        // Check if a review was submitted in the last 5 minutes for this author
+        // چک زمان ارسال (همون کد قبلی شما)
+        String reviewSubmittedAtKey = "reviewSubmittedAt_Author_" + authorId;
         Long lastSubmittedTime = (Long) session.getAttribute(reviewSubmittedAtKey);
         if (lastSubmittedTime != null) {
             long now = System.currentTimeMillis();
             long diff = now - lastSubmittedTime;
-            if (diff < 5 * 60 * 1000) { // Less than 5 minutes
+            if (diff < 5 * 60 * 1000) { // کمتر از 5 دقیقه
                 return "review_wait";
             }
         }
@@ -88,38 +102,31 @@ public class ReviewController {
         review.setCreatedAt(LocalDateTime.now());
         reviewService.saveReview(review);
 
-        // Set the submission time for this author
         session.setAttribute(reviewSubmittedAtKey, System.currentTimeMillis());
         redirectAttributes.addFlashAttribute("author", author);
 
-        return "redirect:/authors/" + authorId + "/review_success";
+        return "redirect:/users/" + userId + "/authors/" + authorId + "/review_success";
+        
+    }
+    @GetMapping("/users/{userId}/authors/{authorId}/review_success")
+    public String reviewSuccessPage(@PathVariable Long userId,
+                                    @PathVariable Long authorId,
+                                    Model model) {
+        // در صورت نیاز می‌تونی اطلاعات لازم رو به مدل اضافه کنی
+        return "review_success";  // نام فایل HTML داخل پوشه templates
     }
 
 
-    @GetMapping("/authors/{authorId}/review_success")
-    public String showReviewSuccess(@PathVariable Long authorId, Model model) {
-        if (!model.containsAttribute("author")) {
-            Author author = authorService.findById(authorId);
-            model.addAttribute("author", author);
-        }
-
-        // نیازی به حذف دستی فلگ نیست، چون با زمان بررسی می‌شه
-
-        return "review_author_success";
-    }
-
-
-
-    // GET فرم ثبت Review برای Book
-    @GetMapping("/authors/{authorId}/books/{bookId}/reviews/new")
-    public String showBookReviewForm(@PathVariable Long authorId,
+    @GetMapping("/users/{userId}/authors/{authorId}/books/{bookId}/reviews/new")
+    public String showBookReviewForm(@PathVariable Long userId,
+                                     @PathVariable Long authorId,
                                      @PathVariable Long bookId,
                                      Model model,
                                      HttpSession session) {
-       // بررسی ورود کاربر (در صورت نیاز)
-        User user = (User) session.getAttribute("user");
-        if (user == null || user.getRole() != Role.REGISTERED) {
-           // return "redirect:/login";
+
+        Long sessionUserId = (Long) session.getAttribute("userId");
+        if (sessionUserId == null || !sessionUserId.equals(userId)) {
+            return "redirect:/users/login";
         }
 
         Book book = bookService.findById(bookId);
@@ -127,31 +134,35 @@ public class ReviewController {
         model.addAttribute("review", new Review());
         model.addAttribute("authorId", authorId);
         model.addAttribute("bookId", bookId);
+        model.addAttribute("userId", userId);
 
         return "review_form";
     }
 
-    @PostMapping("/authors/{authorId}/books/{bookId}/reviews")
-    public String addBookReview(@PathVariable Long authorId,
+    @PostMapping("/users/{userId}/authors/{authorId}/books/{bookId}/reviews/new")
+    public String addBookReview(@PathVariable Long userId,
+                                @PathVariable Long authorId,
                                 @PathVariable Long bookId,
                                 @ModelAttribute Review review,
                                 HttpSession session,
-                                Model model) {
+                                RedirectAttributes redirectAttributes) {
 
-        User user = (User) session.getAttribute("user");
-        if (user == null || user.getRole() != Role.REGISTERED) {
-            return "redirect:/login";
+        Long sessionUserId = (Long) session.getAttribute("userId");
+        if (sessionUserId == null || !sessionUserId.equals(userId)) {
+            return "redirect:/users/login";
         }
 
-        // Use a unique key for each book
-        String reviewSubmittedAtKey = "reviewSubmittedAt_Book_" + bookId;
+        User user = userService.findById(userId);
+        if (user == null || user.getRole() != Role.REGISTERED) {
+            return "redirect:/users/login";
+        }
 
-        // Check if a review was submitted in the last 5 minutes for this book
+        String reviewSubmittedAtKey = "reviewSubmittedAt_Book_" + bookId;
         Long lastSubmittedTime = (Long) session.getAttribute(reviewSubmittedAtKey);
         if (lastSubmittedTime != null) {
             long now = System.currentTimeMillis();
             long diff = now - lastSubmittedTime;
-            if (diff < 5 * 60 * 1000) { // Less than 5 minutes
+            if (diff < 5 * 60 * 1000) {
                 return "review_wait";
             }
         }
@@ -161,30 +172,50 @@ public class ReviewController {
         review.setCreatedAt(LocalDateTime.now());
         reviewService.saveReview(review);
 
-        // Set the submission time for this book
         session.setAttribute(reviewSubmittedAtKey, System.currentTimeMillis());
+
+        redirectAttributes.addFlashAttribute("authorId", authorId);
+        redirectAttributes.addFlashAttribute("bookId", bookId);
+        redirectAttributes.addFlashAttribute("review", review);
+
+        return "redirect:/users/" + userId + "/authors/" + authorId + "/books/" + bookId + "/review_success";
+    }
+    @GetMapping("/users/{userId}/authors/{authorId}/books/{bookId}/review_success")
+    public String reviewSuccessPage(@PathVariable Long userId,
+                                    @PathVariable Long authorId,
+                                    @PathVariable Long bookId,
+                                    Model model) {
+        model.addAttribute("userId", userId);
         model.addAttribute("authorId", authorId);
         model.addAttribute("bookId", bookId);
-        model.addAttribute("review", review);
-
-        return "review_success"; // Confirmation page
+        return "review_success";
     }
-    @GetMapping("/user/reviews")
-    public String getUserReviews(Model model, HttpSession session) {
-        User user = (User) session.getAttribute("user");
+
+
+    @GetMapping("/users/reviews/{id}")
+    public String getUserReviews(@PathVariable("id") Long userId, Model model, HttpSession session) {
+        Long sessionUserId = (Long) session.getAttribute("userId");
+        if (sessionUserId == null || !sessionUserId.equals(userId)) {
+            return "redirect:/users/login";
+        }
+
+        User user = userService.findById(userId);
         if (user == null || user.getRole() != Role.REGISTERED) {
-            return "redirect:/login";
+            return "redirect:/users/login";
         }
 
         List<Review> reviews = reviewRepository.findByUser(user);
         model.addAttribute("reviews", reviews);
+        model.addAttribute("userId", userId);
+
         return "user_reviews";
     }
+
     @PostMapping("/users/reviews/delete/{id}")
     public String deleteReview(@PathVariable Long id, HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null || user.getRole() != Role.REGISTERED) {
-            return "redirect:/login";
+            return "redirect:/users/login";
         }
 
         Optional<Review> optionalReview = reviewRepository.findById(id);
@@ -195,8 +226,10 @@ public class ReviewController {
             }
         }
 
-        return "redirect:/user/reviews";
+        return "redirect:/users/reviews/" + user.getId();
     }
+
+
     @GetMapping("/admin/reviews")
     public String getAllReviewsForAdmin(Model model, HttpSession session) {
     	System.out.println("Admin reviews method called");

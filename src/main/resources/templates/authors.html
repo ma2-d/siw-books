@@ -24,7 +24,7 @@
 
                 <div class="buttons">
                     <a th:href="@{'/authors/' + ${author.id}}" class="btn-link">Author Detail</a>
-                    <a th:href="@{'/authors/' + ${author.id} + '/reviews/new'}" class="btn-link">Write Review</a>
+					<a th:href="@{/users/{userId}/authors/{authorId}/reviews/new(userId=${userId}, authorId=${author.id})}" class="btn-link">Write Review</a>
                     <a th:href="@{'/authors/' + ${author.id} + '/reviews'}" class="btn-link">View All Reviews</a>
                     <a th:href="@{'/authors/' + ${author.id} + '/books'}" class="btn-link">View Books by this Author</a>
                 </div>

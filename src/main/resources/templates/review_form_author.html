@@ -6,7 +6,7 @@
     <link rel="stylesheet" th:href="@{/css/review_form_author.css}" />
 </head>
 <body>
-    <form th:action="@{/authors/{authorId}/reviews(authorId=${authorId})}" method="post" th:object="${review}">
+	<form th:action="@{/users/{userId}/authors/{authorId}/reviews/new(userId=${userId}, authorId=${authorId})}" th:object="${review}" method="post">
         <label for="title">Title:</label>
         <input type="text" id="title" th:field="*{title}" placeholder="Enter review title" required />
         <br/>

@@ -51,10 +51,13 @@ public class AuthorController {
     
 
     @GetMapping("/authors")
-    public String listAuthors(Model model) {
-    	model.addAttribute("authors", authorService.findAllOrderedByLastName());
-        return "authors"; // فایل authors.html
+    public String listAuthors(Model model, HttpSession session) {
+        Long userId = (Long) session.getAttribute("userId");
+        model.addAttribute("authors", authorService.findAllOrderedByLastName());
+        model.addAttribute("userId", userId);
+        return "authors";
     }
+
     @GetMapping("/authors/{id}")
     public String authorDetails(@PathVariable Long id, Model model) {
         Author author = authorService.findById(id);
@@ -62,9 +65,13 @@ public class AuthorController {
         return "authorDetails";  // فایل authorDetails.html
     }
     @GetMapping("/authors/{id}/books")
-    public String listBooksByAuthor(@PathVariable Long id, Model model) {
+    public String listBooksByAuthor(@PathVariable Long id, Model model,HttpSession session) {
+        Long userId = (Long) session.getAttribute("userId");
+
         Author author = authorService.findById(id);
         model.addAttribute("author", author);
+        model.addAttribute("userId", userId);
+
 
         List<Book> books = author.getBooks();
 

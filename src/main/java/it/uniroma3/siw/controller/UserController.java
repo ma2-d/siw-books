@@ -3,6 +3,7 @@ package it.uniroma3.siw.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -34,12 +35,13 @@ public class UserController {
 
 	        if (user != null && user.getPassword().equals(password)) {
 	            session.setAttribute("user", user);
+	            session.setAttribute("userId", user.getId());    // ذخیره فقط id
 
 	            // نقش کاربر را بررسی کن
 	            if (user.getRole() == Role.ADMIN) {
 	                return "redirect:/users/adminHome";
 	            } else if (user.getRole() == Role.REGISTERED) {
-	                return "redirect:/users/userHome";
+	            	return "redirect:/users/userHome/" + user.getId();
 	            }
 	          
 	        }
@@ -47,16 +49,24 @@ public class UserController {
 	        model.addAttribute("loginError", "Username or password is incorrect");
 	        return "login";
 	    }
-	  @GetMapping("/userHome")
-	  public String showUserHome(HttpSession session) {
-	      User user = (User) session.getAttribute("user");  // گرفتن کاربر از session
+	  @GetMapping("/userHome/{id}")
+	  public String showUserHome(@PathVariable Long id, HttpSession session, Model model) {
+		  Long userId = (Long) session.getAttribute("userId");
+		  if (userId == null || !userId.equals(id)) {
+		      return "redirect:/users/login";
+		  }
 
-	      if (user == null || user.getRole() != Role.REGISTERED) {
-	          return "redirect:/users/login";  // اگر لاگین نکرده بود، به صفحه‌ی لاگین بره
-	      }
+		  User user = userService.findById(userId);
+		  if (user == null || user.getRole() != Role.REGISTERED) {
+		      return "redirect:/users/login";
+		  }
 
-	      return "userHome";  // در غیر این صورت، صفحه کاربر نمایش داده می‌شود
+		  // ادامه‌ی پردازش و ارسال داده به View
+
+	      model.addAttribute("user", user);
+	      return "userHome";
 	  }
+
 	  @GetMapping("/adminHome")
 	  public String showAdminHome(HttpSession session , Model model) {
 	      User user = (User) session.getAttribute("user");

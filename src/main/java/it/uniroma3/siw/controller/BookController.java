@@ -30,7 +30,7 @@ public class BookController {
 
 	    model.addAttribute("book", book);
 	    model.addAttribute("reviews", reviews);
-
+	    model.addAttribute("author", book.getAuthors()); 
 	    return "book_reviews"; // اسم فایل HTML
 	}
 

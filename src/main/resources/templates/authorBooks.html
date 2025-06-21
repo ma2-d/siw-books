@@ -111,7 +111,7 @@
 		            </div>
 
 		            <div class="book-actions">
-		                <a th:href="@{/authors/{authorId}/books/{bookId}/reviews/new(authorId=${author.id}, bookId=${book.id})}">Write Review</a>
+						<a th:href="@{/users/{userId}/authors/{authorId}/books/{bookId}/reviews/new(userId=${userId}, authorId=${author.id}, bookId=${book.id})}">Write Review</a>
 		                <a th:href="@{/books/{bookId}/reviews(bookId=${book.id})}">View Reviews</a>
 		            </div>
 

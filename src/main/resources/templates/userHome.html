@@ -8,7 +8,7 @@
     <h1>
         Welcome <span th:text="${session.user.username}" class="username"></span>
     </h1>
-    <a href="/user/reviews">View All My Reviews</a>
+	<a th:href="@{/users/reviews/{id}(id=${session.user.id})}">View All My Reviews</a>
     <a th:href="@{/authors}">View Authors List</a>
     <a href="/">Home</a>
 </body>
