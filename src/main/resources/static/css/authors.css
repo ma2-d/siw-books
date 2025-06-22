@@ -5,22 +5,109 @@ body {
     margin: 0;
     padding: 0;
 }
+/* وسط چین کردن دکمه‌ها و دادن فاصله مناسب */
+.buttons {
+    display: flex;
+    justify-content: center; /* وسط چین کردن دکمه‌ها */
+    gap: 12px; /* فاصله بین دکمه‌ها */
+    flex-wrap: wrap; /* اگر تعداد دکمه‌ها زیاد بود، در سطر بعدی بریزند */
+    margin-top: 10px; /* فاصله از عکس */
+}
+.buttons a:first-child {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-block !important;
+    pointer-events: auto !important;
+}
 
-.fixed-home-link {
+
+/* لینک‌ها داخل دکمه‌ها */
+.buttons a {
+    background-color: #1AF6A5;
+    color: black;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+    white-space: nowrap; /* جلوگیری از شکستن متن لینک */
+}
+
+.buttons a:hover {
+    background-color: #14c693;
+    color: black;
+    transform: scale(1.05);
+}
+
+.buttons a:first-child {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-block !important;
+    pointer-events: auto !important;
+    color: black !important;
+    background-color: #1AF6A5 !important;
+}
+
+/* کانتینر نوار بالا */
+.top-bar {
     position: fixed;
     top: 20px;
-    left: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 10000;
+}
+
+/* فرم جستجو وسط و بالاتر */
+.search-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 700px;
+}
+
+.search-form input[type="text"] {
+    padding: 8px 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 70%;
+    max-width: 400px;
+}
+
+.search-form button {
+    background-color: #8B4513;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    margin-left: 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-form button:hover {
+    background-color: #6A3E11;
+}
+
+/* لینک Home پایین‌تر و سمت چپ */
+.fixed-home-link {
     background-color: #8B4513;
     padding: 12px 18px;
     border-radius: 8px;
-    z-index: 10000; /* خیلی بزرگ‌تر برای اطمینان */
     box-shadow: 0 0 10px rgba(0,0,0,0.6);
-    text-align: center;
-    user-select: none; /* انتخاب نشدن متن هنگام کلیک */
+    user-select: none;
     cursor: pointer;
+    align-self: flex-start;
+    margin-left: 20px;
 }
 
-/* اصلاح استایل لینک User Home با !important برای جلوگیری از Override توسط استایل‌های دیگر */
 .fixed-home-link a {
     color: white !important;
     font-weight: 700 !important;
@@ -40,7 +127,7 @@ body {
 /* محتوای اصلی */
 .content-wrapper {
     max-width: 700px;
-    margin: 80px auto 40px; /* margin top بیشتر به خاطر لینک ثابت */
+    margin: 120px auto 40px; /* فاصله از بالا بیشتر بخاطر نوار بالا */
     padding: 0 40px 30px;
 }
 
@@ -59,6 +146,20 @@ ul {
 li {
     margin: 25px 0;
     font-size: 18px;
+    text-align: center; /* متن وسط چین */
+}
+
+/* وسط چین کردن عکس */
+.author-image {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.author-image img {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 8px;
 }
 
 /* استایل لینک‌های داخل لیست نویسندگان */
@@ -84,12 +185,12 @@ li a:not(:first-child) {
     font-weight: bold;
     text-decoration: none;
     margin-right: 10px;
-    transition: background-color 0.3s, transform 0.3s; /* Added transition */
+    transition: background-color 0.3s, transform 0.3s;
 }
 
 li a:not(:first-child):hover {
     background-color: #14c693;
     color: black;
     text-decoration: none;
-    transform: scale(1.05); /* Added scale transform */
+    transform: scale(1.05);
 }

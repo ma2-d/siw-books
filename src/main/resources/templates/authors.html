@@ -3,34 +3,37 @@
 <head>
     <meta charset="UTF-8" />
     <title>Authors</title>
-    <link rel="stylesheet" th:href="@{/css/authorsn.css}" />
+    <link rel="stylesheet" th:href="@{/css/authors.css}" />
 </head>
 <body>
-
-	<div style="position: fixed; top: 20px; left: 20px; background-color: #8B4513; padding: 12px 18px; border-radius: 8px; z-index: 10000; box-shadow: 0 0 10px rgba(0,0,0,0.6); text-align: center; user-select: none; cursor: pointer;">
-	  <a th:href="@{/}" style="color: white !important; font-weight: 700 !important; text-decoration: none !important; font-size: 16px !important; display: block !important;">Home</a>
+	<div class="top-bar">
+	    <div class="fixed-home-link">
+	        <a th:href="@{/}">Home</a>
+	    </div>
+	    <form th:action="@{/authors}" method="get" class="search-form">
+	        <input type="text" name="keyword" placeholder="Search by first or last name..." />
+	        <button type="submit">Search</button>
+	    </form>
 	</div>
 
-    <div class="content-wrapper">
-        <h2>List of Authors</h2>
-        <ul>
-            <li th:each="author : ${authors}">
-                <div class="author-name" th:text="${author.firstName + ' ' + author.lastName}">Author Name</div>
+	<!-- محتوای اصلی با فاصله از بالا -->
+	<div class="content-wrapper">
+	    <ul>
+	        <li th:each="author : ${authors}">
+	            <div class="author-name" th:text="${author.firstName + ' ' + author.lastName}">Author Name</div>
 
-                <!-- تصویر نویسنده -->
-                <div class="author-image">
-                    <img th:src="@{${author.imageUrl}}" alt="Author Image" style="max-width: 150px; max-height: 150px;"/>
-                </div>
+	            <div class="author-image">
+	                <img th:src="@{${author.imageUrl}}" alt="Author Image" style="max-width: 150px; max-height: 150px;"/>
+	            </div>
 
-                <div class="buttons">
-                    <a th:href="@{'/authors/' + ${author.id}}" class="btn-link">Author Detail</a>
-					<a th:href="@{/users/{userId}/authors/{authorId}/reviews/new(userId=${userId}, authorId=${author.id})}" class="btn-link">Write Review</a>
-                    <a th:href="@{'/authors/' + ${author.id} + '/reviews'}" class="btn-link">View All Reviews</a>
-                    <a th:href="@{'/authors/' + ${author.id} + '/books'}" class="btn-link">View Books by this Author</a>
-                </div>
-            </li>
-        </ul>
-    </div>
-
+	            <div class="buttons">
+	                <a th:href="@{'/authors/' + ${author.id}}" class="btn-link">Author Detail</a>
+	                <a th:href="@{/authors/{authorId}/reviews/new(authorId=${author.id})}" class="btn-link">Write Review</a>
+	                <a th:href="@{'/authors/' + ${author.id} + '/reviews'}" class="btn-link">View All Reviews</a>
+	                <a th:href="@{'/authors/' + ${author.id} + '/books'}" class="btn-link">View Books by this Author</a>
+	            </div>
+	        </li>
+	    </ul>
+	</div>
 </body>
 </html>

@@ -16,6 +16,9 @@ public class AuthorService {
 	  public List<Author> getAllAuthors() {
 	    return (List<Author>) authorRepository.findAll();
 	  }
+	  public List<Author> searchByName(String keyword) {
+	        return authorRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(keyword, keyword);
+	    }
 
 	  public Author getAuthorById(Long id) {
 	    return authorRepository.findById(id).orElse(null);

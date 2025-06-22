@@ -42,18 +42,16 @@ public class ReviewController {
 
 	
 
- // GET فرم ثبت Review برای Author با userId در URL
-    @GetMapping("/users/{userId}/authors/{authorId}/reviews/new")
-    public String showAuthorReviewForm(@PathVariable Long userId,
-                                       @PathVariable Long authorId,
+    @GetMapping("/authors/{authorId}/reviews/new")
+    public String showAuthorReviewForm(@PathVariable Long authorId,
                                        Model model,
                                        HttpSession session) {
         Long sessionUserId = (Long) session.getAttribute("userId");
-        if (sessionUserId == null || !sessionUserId.equals(userId)) {
+        if (sessionUserId == null) {
             return "redirect:/users/login";
         }
 
-        User user = userService.findById(userId);
+        User user = userService.findById(sessionUserId);
         if (user == null || user.getRole() != Role.REGISTERED) {
             return "redirect:/users/login";
         }
@@ -62,10 +60,11 @@ public class ReviewController {
         model.addAttribute("author", author);
         model.addAttribute("review", new Review());
         model.addAttribute("authorId", authorId);
-        model.addAttribute("userId", userId);
+        model.addAttribute("userId", sessionUserId);
 
         return "review_form_author";
     }
+
 
     // POST ثبت Review برای Author با userId در URL
     @PostMapping("/users/{userId}/authors/{authorId}/reviews/new")
@@ -117,15 +116,19 @@ public class ReviewController {
     }
 
 
-    @GetMapping("/users/{userId}/authors/{authorId}/books/{bookId}/reviews/new")
-    public String showBookReviewForm(@PathVariable Long userId,
-                                     @PathVariable Long authorId,
+    @GetMapping("/authors/{authorId}/books/{bookId}/reviews/new")
+    public String showBookReviewForm(@PathVariable Long authorId,
                                      @PathVariable Long bookId,
                                      Model model,
                                      HttpSession session) {
 
         Long sessionUserId = (Long) session.getAttribute("userId");
-        if (sessionUserId == null || !sessionUserId.equals(userId)) {
+        if (sessionUserId == null) {
+            return "redirect:/users/login";
+        }
+
+        User user = userService.findById(sessionUserId);
+        if (user == null || user.getRole() != Role.REGISTERED) {
             return "redirect:/users/login";
         }
 
@@ -134,10 +137,11 @@ public class ReviewController {
         model.addAttribute("review", new Review());
         model.addAttribute("authorId", authorId);
         model.addAttribute("bookId", bookId);
-        model.addAttribute("userId", userId);
+        model.addAttribute("userId", sessionUserId);
 
         return "review_form";
     }
+
 
     @PostMapping("/users/{userId}/authors/{authorId}/books/{bookId}/reviews/new")
     public String addBookReview(@PathVariable Long userId,

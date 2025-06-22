@@ -49,14 +49,19 @@ public class AuthorController {
     @Autowired
     private BookRepository bookRepository;
     
-
     @GetMapping("/authors")
-    public String listAuthors(Model model, HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
-        model.addAttribute("authors", authorService.findAllOrderedByLastName());
-        model.addAttribute("userId", userId);
+    public String listAuthors(@RequestParam(value = "keyword", required = false) String keyword, Model model) {
+        List<Author> authors;
+        if (keyword != null && !keyword.isEmpty()) {
+            authors = authorService.searchByName(keyword);
+        } else {
+            authors = authorService.findAllOrderedByLastName();
+        }
+        model.addAttribute("authors", authors);
         return "authors";
     }
+
+
 
     @GetMapping("/authors/{id}")
     public String authorDetails(@PathVariable Long id, Model model) {

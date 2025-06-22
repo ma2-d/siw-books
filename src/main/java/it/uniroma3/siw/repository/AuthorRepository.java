@@ -12,5 +12,5 @@ public interface AuthorRepository  extends CrudRepository <Author , Long> {
 	List<Author> findAllOrderedByLastNameDistinct();
 	boolean existsByFirstNameAndLastName(String firstName, String lastName);
 	Author findByFirstNameAndLastName(String firstName, String lastName);
-
+	List<Author> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
 }
