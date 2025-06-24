@@ -22,5 +22,6 @@ public interface ReviewRepository extends CrudRepository < Review , Long>{
         findAll().forEach(list::add);
         return list;
     }
+  
 
 }

@@ -20,7 +20,8 @@ public class ReviewLikeController {
 
 	@PostMapping("/like/{reviewId}")
 	public String likeReview(@PathVariable Long reviewId, @RequestParam Long authorId, HttpSession session) {
-	    Set<Long> likedReviews = (Set<Long>) session.getAttribute("likedReviews");
+	   
+		Set<Long> likedReviews = (Set<Long>) session.getAttribute("likedReviews");
 	    if (likedReviews == null) {
 	        likedReviews = new HashSet<>();
 	    }

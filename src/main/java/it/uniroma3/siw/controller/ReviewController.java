@@ -198,7 +198,9 @@ public class ReviewController {
 
     @GetMapping("/users/reviews/{id}")
     public String getUserReviews(@PathVariable("id") Long userId, Model model, HttpSession session) {
-        Long sessionUserId = (Long) session.getAttribute("userId");
+      
+    	
+    	Long sessionUserId = (Long) session.getAttribute("userId");
         if (sessionUserId == null || !sessionUserId.equals(userId)) {
             return "redirect:/users/login";
         }
@@ -207,6 +209,7 @@ public class ReviewController {
         if (user == null || user.getRole() != Role.REGISTERED) {
             return "redirect:/users/login";
         }
+ 
 
         List<Review> reviews = reviewRepository.findByUser(user);
         model.addAttribute("reviews", reviews);
@@ -237,12 +240,14 @@ public class ReviewController {
     @GetMapping("/admin/reviews")
     public String getAllReviewsForAdmin(Model model, HttpSession session) {
     	System.out.println("Admin reviews method called");
-
+    	int count = 0;
     	User user = (User) session.getAttribute("user");
         if (user == null || user.getRole() != Role.ADMIN) {
             return "redirect:/login";
         }
-
+    
+    
+  
         Iterable<Review> allReviewsIterable = reviewRepository.findAll();
         List<Review> allReviews = new ArrayList<>();
         allReviewsIterable.forEach(allReviews::add);
@@ -259,6 +264,8 @@ public class ReviewController {
         model.addAttribute("bookReviews", bookReviews);
         model.addAttribute("authorReviews", authorReviews);
         model.addAttribute("user", user);
+        model.addAttribute("count", count);
+
 
         return "admin_review_list";
     }

@@ -17,4 +17,5 @@ public interface ReviewLikeRepository extends CrudRepository<ReviewLike, Long> {
 
     // حذف لایک توسط کاربر برای یک ریویو خاص (برای آن‌لایک کردن)
     void deleteByReviewAndUser(Review review, User user);
+
 }

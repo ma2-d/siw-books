@@ -99,6 +99,8 @@ public class UserController {
 	          model.addAttribute("signupError", "Email already registered");
 	          return "signup";
 	      }
+	
+	    
 
 	      user.setRole(Role.REGISTERED);
 
